@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SaaS Backend Dashboard</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Boxicons (Icons) -->
+    <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+        <div class="logo-details">
+            <i class='bx bxl-codepen icon'></i>
+            <div class="logo_name">AdminPro</div>
+            <i class='bx bx-menu' id="btn"></i>
+        </div>
+        <ul class="nav-list">
+            <li>
+                <a href="#" class="active">
+                    <i class='bx bx-grid-alt'></i>
+                    <span class="links_name">Dashboard</span>
+                </a>
+            </li>
+            <li>
+                <a href="#">
+                    <i class='bx bx-user'></i>
+                    <span class="links_name">Foydalanuvchilar</span>
+                </a>
+            </li>
+            <li>
+                <a href="#">
+                    <i class='bx bx-chat'></i>
+                    <span class="links_name">Xabarlar</span>
+                </a>
+            </li>
+            <li>
+                <a href="#">
+                    <i class='bx bx-pie-chart-alt-2'></i>
+                    <span class="links_name">Analitika</span>
+                </a>
+            </li>
+            <li>
+                <a href="#">
+                    <i class='bx bx-folder'></i>
+                    <span class="links_name">Fayllar</span>
+                </a>
+            </li>
+            <li>
+                <a href="#">
+                    <i class='bx bx-cog'></i>
+                    <span class="links_name">Sozlamalar</span>
+                </a>
+            </li>
+            <li class="profile">
+                <div class="profile-details">
+                    <img src="https://ui-avatars.com/api/?name=Admin&background=random" alt="profileImg">
+                    <div class="name_job">
+                        <div class="name">Super Admin</div>
+                        <div class="job">Tizim boshqaruvchisi</div>
+                    </div>
+                </div>
+                <i class='bx bx-log-out' id="log_out"></i>
+            </li>
+        </ul>
+    </aside>
+
+    <!-- Main Content -->
+    <section class="home-section">
+        <header class="header">
+            <div class="search-box">
+                <i class='bx bx-search'></i>
+                <input type="text" placeholder="Qidirish...">
+            </div>
+            <div class="header-right">
+                <i class='bx bx-bell notification'></i>
+                <div class="theme-toggle" id="theme-toggle">
+                    <i class='bx bx-moon'></i>
+                </div>
+            </div>
+        </header>
+
+        <div class="main-content">
+            <div class="page-title">
+                <h2>Asosiy Panel</h2>
+                <p>Tizimdagi so'nggi ma'lumotlar xulosasi.</p>
+            </div>
+
+            <!-- Dashboard Widgets (Stats) -->
+            <div class="dashboard-cards" id="stats-container">
+                <div class="card stat-card skeleton">
+                    <div class="card-info">
+                        <h3>--</h3>
+                        <span>Jami foydalanuvchilar</span>
+                    </div>
+                    <div class="card-icon primary-bg">
+                        <i class='bx bx-group'></i>
+                    </div>
+                </div>
+                <div class="card stat-card skeleton">
+                    <div class="card-info">
+                        <h3>--</h3>
+                        <span>Kunlik tashriflar</span>
+                    </div>
+                    <div class="card-icon info-bg">
+                        <i class='bx bx-show'></i>
+                    </div>
+                </div>
+                <div class="card stat-card skeleton">
+                    <div class="card-info">
+                        <h3>$--</h3>
+                        <span>Daromad</span>
+                    </div>
+                    <div class="card-icon success-bg">
+                        <i class='bx bx-dollar-circle'></i>
+                    </div>
+                </div>
+                <div class="card stat-card skeleton">
+                    <div class="card-info">
+                        <h3>--</h3>
+                        <span>Faol seanslar</span>
+                    </div>
+                    <div class="card-icon warning-bg">
+                        <i class='bx bx-stopwatch'></i>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Main Data Table Container -->
+            <div class="table-container card">
+                <div class="table-header">
+                    <h3>Foydalanuvchilar Ro'yxati (API yordamida)</h3>
+                    <button class="btn btn-primary" id="add-user-btn"><i class='bx bx-plus'></i> Yangi qo'shish</button>
+                </div>
+                <div class="table-wrapper">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Ism</th>
+                                <th>Email</th>
+                                <th>Rol</th>
+                                <th>Status</th>
+                                <th>Harakatlar</th>
+                            </tr>
+                        </thead>
+                        <tbody id="users-table-body">
+                            <!-- JS orqali to'ldiriladi -->
+                            <tr>
+                                <td colspan="6" class="loading-state">Ma'lumotlar yuklanmoqda...</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Modal for adding user -->
+    <div class="modal-overlay" id="user-modal">
+        <div class="modal card">
+            <div class="modal-header">
+                <h3>Yangi Foydalanuvchi</h3>
+                <i class='bx bx-x close-modal' id="close-modal"></i>
+            </div>
+            <form id="add-user-form" class="modal-form">
+                <div class="form-group">
+                    <label>Ism</label>
+                    <input type="text" id="user-name" required placeholder="F.I.Sh">
+                </div>
+                <div class="form-group">
+                    <label>Email</label>
+                    <input type="email" id="user-email" required placeholder="user@example.com">
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Rol</label>
+                        <select id="user-role">
+                            <option value="Admin">Admin</option>
+                            <option value="Editor">Editor</option>
+                            <option value="User" selected>User</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Status</label>
+                        <select id="user-status">
+                            <option value="Active" selected>Active</option>
+                            <option value="Inactive">Inactive</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-outline" id="cancel-btn">Bekor qilish</button>
+                    <button type="submit" class="btn btn-primary">Saqlash</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- JS -->
+    <script src="script.js"></script>
+</body>
+</html>
